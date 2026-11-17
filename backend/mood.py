@@ -150,3 +150,4 @@ def compute_effective_trait(
     decay = math.exp(-days / 5.0)
     effective_val = base + (shift * sensitivity * decay)
     return max(0.0, min(1.0, effective_val))
+

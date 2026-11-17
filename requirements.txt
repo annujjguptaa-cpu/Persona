@@ -4,4 +4,6 @@ networkx
 requests
 pydantic>=2
 numpy
+pillow
+python-multipart
 pytest
