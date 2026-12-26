@@ -2,7 +2,7 @@
 
 > **Persona: test the message before the people do.** An agentic AI simulator that shows how any message (alert, campaign, rumour, phishing lure or marketing broadcast) will spread through a synthetic community, who it reaches, who it fools, and which defence works best.
 
-[![Hackathon](https://img.shields.io/badge/Build%202036-Applied%20AI%20%26%20Agentic%20Intelligence-e00000?style=for-the-badge)](https://github.com/annujjguptaa-cpu/Persona-)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://github.com/annujjguptaa-cpu/Persona-)
 [![Status](https://img.shields.io/badge/Status-Working%20Local%20Prototype-34d399?style=for-the-badge)](https://youtu.be/UpJMTa_6gKk)
 [![AI Stack](https://img.shields.io/badge/AI%20Stack-Ollama%20%7C%20Qwen2.5--VL%207B%20%7C%20Rule%20Engine-2f4bd8?style=for-the-badge)](https://github.com/annujjguptaa-cpu/Persona-)
 [![Offline](https://img.shields.io/badge/Demo%20Mode-100%25%20Offline-e8590c?style=for-the-badge)](https://github.com/annujjguptaa-cpu/Persona-)
@@ -13,20 +13,18 @@
 
 * **Demo Video (YouTube):** [https://youtu.be/UpJMTa_6gKk](https://youtu.be/UpJMTa_6gKk)
 * **Source Code (GitHub):** [https://github.com/annujjguptaa-cpu/Persona-](https://github.com/annujjguptaa-cpu/Persona-)
-* **Deployment:** Not deployed. Persona runs locally, and **Demo mode works fully offline** from precomputed results, so reviewers can run it with no API keys and no model download (see [Getting Started](#-getting-started)).
+* **Deployment:** Not deployed. Persona runs locally, and **Demo mode works fully offline** from precomputed results, so anyone can run it with no API keys and no model download (see [Getting Started](#-getting-started)).
 
 ---
 
-## 📌 Problem Statement & Overview
+## 💡 Why Persona?
 
-* **Hackathon:** Build 2036 (TiE Global Summit 2026 Indore, co-built with Hack2Skill)
-* **Domain:** 1. Applied AI & Agentic Intelligence
-* **Team:** Monaders (Team Leader: Anuj Gupta)
+Persona is a passion project that grew out of one simple question: **what if you could watch a message spread through a community before you ever send it?** It is built for curious builders, researchers and anyone who cares about scams, rumours, health notices and everyday communication.
 
-### Problem Statement
+### The Problem
 Every day, organisations, health departments, banks, brands and ordinary people send messages without any way to test them first. Scam warnings are too vague to stop fraud. Health and civic notices miss the people who need them most. Rumours and phishing lures spread through family chats before anyone can respond. Today the only way to learn how a message performs is to send it to real people, which is slow, costly and, for scams and misinformation, unsafe.
 
-### Project Overview
+### What Persona Does
 **Persona** is a local web application that simulates how a candidate message spreads through a diverse synthetic audience before it reaches real people. A user pastes a message (or uploads an image), chooses a **domain pack** and an **audience preset**, and Persona runs a six-stage AI pipeline:
 
 1. A **safety layer** isolates the message as data.
@@ -192,21 +190,9 @@ flowchart TD
 * **Explain this result** panel documenting every modelling assumption, and a built-in **Responsible Use Policy**.
 * **Live telemetry:** health and Ollama status badge, SSE stage stream, interactive D3.js v7 graph with legend (unaware, noticed, engaged, acted, sharer, reporter).
 
-### Screenshots
-> Save the screenshots in `docs/screenshots/` with the filenames below so the images render on GitHub.
-
-| | |
-|---|---|
-| ![Live simulation graph](docs/screenshots/01-simulation-graph.png) | ![Community mood and verdict](docs/screenshots/02-mood-and-verdict.png) |
-| **Live simulation:** network graph with image upload, sample messages and Live (Ollama) mode | **Community mood and verdict:** aggregate mood sliders and the verdict card |
-| ![Archetype heatmap](docs/screenshots/03-archetype-heatmap.png) | ![Defensive recommendations](docs/screenshots/04-defensive-recommendations.png) |
-| **Archetype heatmap:** exposure, engage, act and share rates by cohort | **Defensive recommendations:** ranked by priority, trigger and cohort |
-| ![Methodology and responsible use](docs/screenshots/05-methodology-responsible-use.png) | ![Compare interventions](docs/screenshots/06-compare-results.png) |
-| **Methodology and Responsible Use Policy** | **Compare interventions:** 20 seeds, mean ± SD and P10 to P90 |
-
 ---
 
-## 📈 Sample Run (from the demo video)
+## 📈 Sample Run
 
 **Scenario:** Scam & Fraud pack, a fake Ayushman KYC message (a simulation sample), 120 synthetic people, Live (Ollama) mode.
 
@@ -276,7 +262,7 @@ Nine hand-crafted Indian presets, each with 10 archetypes:
 ### 1. Reaction model (per action)
 Each reaction probability combines a base rate, person traits and message features in logit space:
 
-$$z = \operatorname{logit}(b) + K_T \sum_t w_t\,(\text{trait}_t - 0.5) + K_F \sum_f v_f\,\text{feature}_f, \qquad p = \frac{1}{1+e^{-z}}$$
+$$z = \text{logit}(b) + K_T \sum_t w_t\,(\text{trait}_t - 0.5) + K_F \sum_f v_f\,\text{feature}_f, \qquad p = \frac{1}{1+e^{-z}}$$
 
 The pack supplies the base rate $b$ and weights $w_t$ and $v_f$; the scaling constants $K_T$ and $K_F$ live in `backend/domain_packs.py`. The final reaction blends **0.6 LLM + 0.4 rules**, then enforces $\text{act} \le \text{engage} \le \text{notice}$.
 
@@ -393,7 +379,7 @@ uvicorn backend.main:app --reload --port 8000
 * **Swagger docs:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ### 4. Choose a mode
-* **No model needed (recommended for reviewers):** open the dashboard and switch to **Demo mode**. Everything runs offline.
+* **No model needed (the quickest way to try it):** open the dashboard and switch to **Demo mode**. Everything runs offline.
 * **Rule-based live runs without Ollama:**
   * PowerShell: `$env:USE_LLM="false"`
   * macOS/Linux: `export USE_LLM=false`
@@ -437,8 +423,6 @@ Persona-/
 │   ├── cache/                 # Transient simulation cache (.gitignored)
 │   └── presets/               # Reusable scenario presets
 ├── scripts/                   # Helper scripts (for example demo precompute)
-├── docs/
-│   └── screenshots/           # Screenshots used in this README
 └── tests/
     └── test_models.py         # Pytest suite for models and health check
 ```
@@ -486,7 +470,7 @@ Persona is an analytical research and defence tool for evaluating communication 
 
 ---
 
-## 🧪 Demo Strategy & Verification
+## 🧪 Try It Out
 
 1. **Health check:** start the server and open `/health` to confirm the service (and Ollama, if running).
 2. **Offline demo:** open the dashboard, switch to **Demo mode**, choose **Scam & Fraud**, click the sample *Fake KYC update (simulation sample)* and press Run. Watch the network animate and read the verdict, heatmap and defensive recommendations.
@@ -497,22 +481,7 @@ Persona is an analytical research and defence tool for evaluating communication 
 
 ---
 
-## 📊 Judging Criteria Alignment
-
-| Judging Dimension | Persona Capability & Implementation | Status |
-|---|---|---|
-| **Problem-Solution Fit** | Tests messages on a synthetic audience before sending: who is reached, who is fooled, which defence works | Implemented & Working |
-| **Applied AI & Agentic Intelligence** | Six-stage AI pipeline with hybrid LLM + rule reasoning, structured outputs and a multi-wave agent-based simulation | Implemented & Working |
-| **Technical Feasibility** | FastAPI + Pydantic v2 + NetworkX backend, local Ollama model, D3.js UI, pytest suite | Implemented & Working |
-| **Resilience & Reliability** | Offline Demo mode, 60 s timeout with rule fallback, seeded reproducibility | Implemented & Working |
-| **Safety & Responsible AI** | Prompt-injection isolation, defensive-only outputs for harmful packs, aggregate-only mood data, honest scenario notice | Implemented & Working |
-| **Generality** | One engine and UI across 5 domain packs and 9 audience presets | Implemented & Working |
-| **User Experience** | Live graph, verdict card, heatmap, recommendations, compare tab, explain panel | Implemented & Working |
-| **Real-world calibration** | Validation against real campaign outcomes | Roadmap |
-
----
-
-## ✅ Must-Haves Checklist
+## ✅ Project Status
 
 - [x] **Six-stage simulation pipeline (safety, features, audience, reactions, cascade, scoring)**
 - [x] **Five domain packs with verdict tiers and sample messages**
@@ -562,7 +531,6 @@ Persona builds on ideas from existing research and tools. Our difference is the 
 
 ---
 
-## 👨‍💻 Team
+## 💬 About
 
-**Team Monaders** · Team Leader: **Anuj Gupta**
-Built for **Build 2036** (TiE Global Summit 2026 Indore × Hack2Skill), Domain 1: Applied AI & Agentic Intelligence.
+Persona is a personal side project, built for the fun of understanding how information travels. Ideas, issues and pull requests are welcome.
